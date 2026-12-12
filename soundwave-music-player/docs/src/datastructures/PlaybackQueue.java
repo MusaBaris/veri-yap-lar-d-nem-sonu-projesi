@@ -69,7 +69,7 @@ public class PlaybackQueue {
     }
 
     public boolean contains(String songId) {
-        if (songId == null) {
+        if (songId == null || songId.isEmpty()) {
             return false;
         }
         QueueNode curr = front;
@@ -80,6 +80,12 @@ public class PlaybackQueue {
             curr = curr.next;
         }
         return false;
+    }
+
+    public void clear() {
+        front = null;
+        rear = null;
+        size = 0;
     }
 
     public boolean isEmpty() {
