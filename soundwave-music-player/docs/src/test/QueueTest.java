@@ -1,37 +1,61 @@
-// Queue testi için
 package test;
 
 import datastructures.PlaybackQueue;
 import model.Song;
 
+/**
+ * PlaybackQueue (Hibrit Kuyruk) veri yapısının tüm fonksiyonlarını doğrulayan birim test sınıfı.
+ */
 public class QueueTest {
     public static void main(String[] args) {
-        System.out.println("=== PlaybackQueue Test Başlıyor ===");
+        System.out.println("====================================================");
+        System.out.println("   SOUNDWAVE - PLAYBACK QUEUE (HİBRİT) TESTİ");
+        System.out.println("====================================================\n");
 
         PlaybackQueue queue = new PlaybackQueue();
 
-        Song s1 = new Song(1, "Bohemian Rhapsody", "Queen", 354);
-        Song s2 = new Song(2, "Hotel California", "Eagles", 390);
-        Song s3 = new Song(3, "Shape of You", "Ed Sheeran", 233);
+        // 1. Boş Kuyruk Güvenlik Testi (Edge Case)
+        System.out.println("[1] Boş Kuyruk Kontrolü:");
+        System.out.println("Sıra boş mu? " + queue.isEmpty());
+        System.out.println("Boş kuyruktan dequeue sonucu: " + queue.dequeue()); // null dönmeli
 
-        // 1.Standart ekleme (FIFO)
+        // Örnek Şarkılar (Song.java yapısına birebir uygun)
+        Song s1 = new Song("Bohemian Rhapsody", "Queen");
+        Song s2 = new Song("Hotel California", "Eagles");
+        Song s3 = new Song("Shape of You", "Ed Sheeran");
+        Song s4 = new Song("Starboy", "The Weeknd");
+
+        // 2. Standart Ekleme (FIFO) Testi
+        System.out.println("\n[2] Standart Ekleme (FIFO - enqueue) Testi:");
         queue.enqueue(s1);
         queue.enqueue(s2);
-        System.out.println("Normal eklemeler yapıldı (s1, s2):");
+        queue.enqueue(s3);
+        queue.printQueue();
+        System.out.println("Toplam Parça Sayısı: " + queue.getSize());
+
+        // 3. Öncelikli Ekleme (LIFO - playNext) Testi
+        System.out.println("\n[3] Öncelikli Ekleme (LIFO - playNext) Testi (Starboy en başa gelmeli):");
+        queue.playNext(s4);
         queue.printQueue();
 
-        // 2.LIFO testi: En son eklenen s3 başa geçmeli
-        System.out.println("\n--- 'Sırada çal' (playNext -LIFO) Testi ---");
-        queue.playNext(s3);
-        queue.PlayQueue();
+        // 4. Peek ve Dequeue Testi
+        System.out.println("\n[4] Sıradaki Parçayı Çalma (peek & dequeue):");
+        System.out.println("Sıradaki parça (Peek): " + queue.peek().getTitle());
+        System.out.println("Çalınan parça (Dequeue): " + queue.dequeue().getTitle());
+        System.out.println("Kalan Liste:");
+        queue.printQueue();
 
-        // İlk çıkacak şarkıya bakıyoruz (s3 olmalı)
-        System.out.println("\nİlk çalacak şarkı(Peek): " + queue.peek().getTitle());
-        System.out.println("Çalınan şarkı (Dequeue): " + queue.dequeue().getTitle());
+        // 5. Arama (contains) ve Aradan Silme (removeByTitle) Testi
+        System.out.println("\n[5] Arama ve Belirli Şarkıyı Sıradan Çıkarma Testi:");
+        System.out.println("'Hotel California' sırada var mı? " + queue.contains("Hotel California"));
+        System.out.println("'Hotel California' sıradan çıkarılıyor... Sonuç: " + queue.removeByTitle("Hotel California"));
+        System.out.println("'Hotel California' hala sırada var mı? " + queue.contains("Hotel California"));
+        queue.printQueue();
 
-        // 3. Arama ve Temizleme
-        System.out.println("\nID 2 sırada var mı? " + queue.contains(2));
+        // 6. Sıfırlama (clear) Testi
+        System.out.println("\n[6] Kuyruğu Sıfırlama (clear) Testi:");
         queue.clear();
         System.out.println("Temizlendikten sonra sıra boş mu? " + queue.isEmpty());
+        queue.printQueue();
     }
 }

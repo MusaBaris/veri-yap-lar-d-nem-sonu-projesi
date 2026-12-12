@@ -1,10 +1,16 @@
-// Dinleme sırası için (Şeyda)
+// Dinleme sırası / Bekleme Listesi (Up Next) modülü 
 package datastructures;
 
 import model.Song;
 
+/**
+ * Müzik çalar uygulaması için Tek Yönlü Bağlı Liste (Singly Linked List) tabanlı
+ * Hibrit Kuyruk (FIFO + LIFO) veri yapısı implementasyonu.
+ * Hazır Java koleksiyonları kullanılmadan özel QueueNode düğümleri ile geliştirilmiştir.
+ */
 public class PlaybackQueue {
 
+    // Kendi Bağlı Liste Düğüm Yapım
     private static class QueueNode {
         Song song;
         QueueNode next;
@@ -15,9 +21,9 @@ public class PlaybackQueue {
         }
     }
 
-    private QueueNode front;
-    private QueueNode rear;
-    private int size;
+    private QueueNode front; // Kuyruğun başı (ilk çalacak şarkı)
+    private QueueNode rear;  // Kuyruğun sonu (en arkada bekleyen şarkı)
+    private int size;        // Sırada bekleyen toplam şarkı sayısı
 
     public PlaybackQueue() {
         this.front = null;
@@ -25,9 +31,13 @@ public class PlaybackQueue {
         this.size = 0;
     }
 
-    // Standart Kuyruğa Ekleme (Sona Ekle - FIFO): İlk giren ilk çalar
+    /**
+     * Standart Ekleme (FIFO - First-In, First-Out):
+     * Şarkıyı çalma sırasının en sonuna ekler. İlk eklenen ilk çalar.
+     * Zaman Karmaşıklığı: O(1)
+     */
     public void enqueue(Song song) {
-        if (song == null) return ;
+        if (song == null) return;
         QueueNode newNode = new QueueNode(song);
         if (isEmpty()) {
             front = newNode;
@@ -39,7 +49,11 @@ public class PlaybackQueue {
         size++;
     }
 
-    // Sırada Çal / Başa Ekle (LIFO): Son giren ilk çalar
+    /**
+     * Öncelikli Ekleme / Sırada Çal (LIFO - Last-In, First-Out):
+     * Şarkıyı kuyruğun doğrudan en başına (front) ekler. Son eklenen öncelikli şarkı ilk çalar.
+     * Zaman Karmaşıklığı: O(1)
+     */
     public void playNext(Song song) {
         if (song == null) return;
         QueueNode newNode = new QueueNode(song);
@@ -53,7 +67,11 @@ public class PlaybackQueue {
         size++;
     }
 
-    // Sıradaki şarkıyı çal ve çıkar -> 0(1)
+    /**
+     * Sıradaki şarkıyı çalmak üzere kuyruğun başından çıkarır ve döndürür.
+     * Kuyruk boşsa null döndürür.
+     * Zaman Karmaşıklığı: O(1)
+     */
     public Song dequeue() {
         if (isEmpty()) return null;
         Song songToPlay = front.song;
@@ -65,28 +83,67 @@ public class PlaybackQueue {
         return songToPlay;
     }
 
-    // Sıradaki parçaya silmeden bakma -> 0(1)
+    /**
+     * Sıradaki ilk şarkıyı kuyruktan çıkarmadan inceler.
+     * Zaman Karmaşıklığı: O(1)
+     */
     public Song peek() {
         if (isEmpty()) return null;
         return front.song;
     }
 
-    // 
-    public void clear() {
-        front = null;
-        rear = null;
-        size = 0;
-    }
-
-    public boolean contains(int songId) {
+    /**
+     * Belirli bir isme sahip şarkının sırada olup olmadığını kontrol eder.
+     * Zaman Karmaşıklığı: O(n)
+     */
+    public boolean contains(String title) {
+        if (title == null) return false;
         QueueNode current = front;
         while (current != null) {
-            if (current.song.getId() == songId) {
+            if (current.song.getTitle().equalsIgnoreCase(title)) {
                 return true;
             }
             current = current.next;
         }
         return false;
+    }
+
+    /**
+     * Kullanıcının sıradan vazgeçtiği belirli bir şarkıyı adına göre listeden çıkarır.
+     * Zaman Karmaşıklığı: O(n)
+     */
+    public boolean removeByTitle(String title) {
+        if (isEmpty() || title == null) return false;
+
+        // Silinecek şarkı en baştaysa
+        if (front.song.getTitle().equalsIgnoreCase(title)) {
+            dequeue();
+            return true;
+        }
+
+        QueueNode current = front;
+        while (current.next != null) {
+            if (current.next.song.getTitle().equalsIgnoreCase(title)) {
+                if (current.next == rear) {
+                    rear = current; // Son eleman siliniyorsa rear güncellenir
+                }
+                current.next = current.next.next;
+                size--;
+                return true;
+            }
+            current = current.next;
+        }
+        return false;
+    }
+
+    /**
+     * Tüm çalma sırasını tek hamlede sıfırlar.
+     * Zaman Karmaşıklığı: O(1)
+     */
+    public void clear() {
+        front = null;
+        rear = null;
+        size = 0;
     }
 
     public boolean isEmpty() {
@@ -97,15 +154,19 @@ public class PlaybackQueue {
         return size;
     }
 
+    /**
+     * Kuyruktaki şarkıları baştan sona sırayla konsola yazdırır.
+     * Zaman Karmaşıklığı: O(n)
+     */
     public void printQueue() {
         if (isEmpty()) {
-            System.out.println("Çalma sırası boş.");
-            return ;
+            System.out.println("Çalma sırası şu anda boş.");
+            return;
         }
         QueueNode temp = front;
         int index = 1;
         while (temp != null) {
-            System.out.println(index + ".Sırada: " + temp.song);
+            System.out.println(index + ". Sırada: " + temp.song);
             temp = temp.next;
             index++;
         }
