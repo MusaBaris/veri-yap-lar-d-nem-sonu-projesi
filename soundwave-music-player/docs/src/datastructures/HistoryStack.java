@@ -5,7 +5,6 @@ import model.Song;
 
 public class HistoryStack {
 
-    // --- MUSA BARIŞ DOLDURACAK: Yığın düğüm yapısı ---
     private static class Node {
         Song song;
         Node next;
@@ -24,7 +23,6 @@ public class HistoryStack {
         this.size = 0;
     }
 
-    // --- MUSA BARIŞ DOLDURACAK: Çalınan şarkıyı yığının en üstüne ekle (LIFO - push) ---
     public void push(Song song) {
         if (song == null) {
             return;
@@ -33,7 +31,6 @@ public class HistoryStack {
         size++;
     }
 
-    // --- MUSA BARIŞ DOLDURACAK: En son çalınan şarkıyı yığından çıkar ve döndür (pop) ---
     public Song pop() {
         if (isEmpty()) {
             return null;
@@ -44,7 +41,6 @@ public class HistoryStack {
         return removed;
     }
 
-    // --- MUSA BARIŞ DOLDURACAK: En son çalınan şarkıyı silmeden görüntüle (peek) ---
     public Song peek() {
         if (isEmpty()) {
             return null;
@@ -65,7 +61,6 @@ public class HistoryStack {
         size = 0;
     }
 
-    // --- MUSA BARIŞ DOLDURACAK: Geçmişi son çalınandan ilk çalınana doğru listele ---
     public void printHistory() {
         if (isEmpty()) {
             System.out.println("Çalma geçmişi şu an boş.");
