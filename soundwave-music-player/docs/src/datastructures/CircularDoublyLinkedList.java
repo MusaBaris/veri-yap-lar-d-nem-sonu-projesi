@@ -33,9 +33,13 @@ public class CircularDoublyLinkedList {
         Node newNode = new Node(song);
         if (head == null) {
             head = tail = current = newNode;
+            newNode.next = newNode;
+            newNode.prev = newNode;
         } else {
-            tail.next = newNode;
             newNode.prev = tail;
+            newNode.next = head;
+            tail.next = newNode;
+            head.prev = newNode;
             tail = newNode;
         }
         size++;
@@ -46,7 +50,7 @@ public class CircularDoublyLinkedList {
     }
 
     public Song nextSong() {
-        if (current == null || current.next == null) {
+        if (current == null) {
             return null;
         }
         current = current.next;
@@ -54,7 +58,7 @@ public class CircularDoublyLinkedList {
     }
 
     public Song previousSong() {
-        if (current == null || current.prev == null) {
+        if (current == null) {
             return null;
         }
         current = current.prev;
@@ -65,33 +69,34 @@ public class CircularDoublyLinkedList {
         if (head == null || songId == null) {
             return false;
         }
+
         Node target = head;
-        while (target != null && !songId.equalsIgnoreCase(target.data.getId())) {
+        int steps = 0;
+        while (steps < size && !songId.equalsIgnoreCase(target.data.getId())) {
             target = target.next;
+            steps++;
         }
-        if (target == null) {
+        if (steps == size) {
             return false;
         }
 
-        if (target == current) {
-            if (target.next != null) {
-                current = target.next;
-            } else if (target.prev != null) {
-                current = target.prev;
-            } else {
-                current = null;
-            }
+        if (size == 1) {
+            head = tail = current = null;
+            size = 0;
+            return true;
         }
 
-        if (target.prev != null) {
-            target.prev.next = target.next;
-        } else {
+        if (target == current) {
+            current = target.next;
+        }
+
+        target.prev.next = target.next;
+        target.next.prev = target.prev;
+
+        if (target == head) {
             head = target.next;
         }
-
-        if (target.next != null) {
-            target.next.prev = target.prev;
-        } else {
+        if (target == tail) {
             tail = target.prev;
         }
 
@@ -116,11 +121,12 @@ public class CircularDoublyLinkedList {
     }
 
     private Node getNodeAt(int index) {
+        if (head == null || index < 0 || index >= size) {
+            return null;
+        }
         Node curr = head;
-        int i = 0;
-        while (curr != null && i < index) {
+        for (int i = 0; i < index; i++) {
             curr = curr.next;
-            i++;
         }
         return curr;
     }
@@ -138,14 +144,12 @@ public class CircularDoublyLinkedList {
             System.out.println("Çalma listesi boş.");
             return;
         }
-        System.out.println("=== Çalma Listesi (Doubly Linked List) ===");
+        System.out.println("=== Çalma Listesi (Circular Doubly Linked List) ===");
         Node curr = head;
-        int idx = 1;
-        while (curr != null) {
+        for (int idx = 1; idx <= size; idx++) {
             String marker = (curr == current) ? " [SEÇİLİ]" : "";
             System.out.println(idx + ". " + curr.data + marker);
             curr = curr.next;
-            idx++;
         }
     }
 }
