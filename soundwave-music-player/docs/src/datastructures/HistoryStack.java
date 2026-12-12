@@ -1,4 +1,3 @@
-
 package datastructures;
 
 import model.Song;
@@ -46,6 +45,20 @@ public class HistoryStack {
             return null;
         }
         return top.song;
+    }
+
+    public boolean containsById(String songId) {
+        if (songId == null || songId.isEmpty()) {
+            return false;
+        }
+        Node curr = top;
+        while (curr != null) {
+            if (songId.equalsIgnoreCase(curr.song.getId())) {
+                return true;
+            }
+            curr = curr.next;
+        }
+        return false;
     }
 
     public boolean isEmpty() {
