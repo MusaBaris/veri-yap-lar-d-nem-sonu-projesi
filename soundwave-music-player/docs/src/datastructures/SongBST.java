@@ -1,5 +1,6 @@
 package datastructures;
 
+import java.util.Objects;
 import model.Song;
 
 public class SongBST {
@@ -23,7 +24,7 @@ public class SongBST {
     }
 
     public void insert(Song song) {
-        if (song == null || song.getTitle() == null) {
+        if (song == null || song.getTitle() == null || song.getTitle().trim().isEmpty()) {
             return;
         }
         root = insertRec(root, song);
@@ -34,13 +35,15 @@ public class SongBST {
             count++;
             return new TreeNode(song);
         }
-        int cmp = song.getTitle().compareToIgnoreCase(curr.song.getTitle());
+        int cmp = song.getTitle().trim().compareToIgnoreCase(curr.song.getTitle().trim());
         if (cmp < 0) {
             curr.left = insertRec(curr.left, song);
         } else if (cmp > 0) {
             curr.right = insertRec(curr.right, song);
         } else {
-            if (!song.getId().equalsIgnoreCase(curr.song.getId())) {
+            String newId = song.getId() != null ? song.getId().toLowerCase() : "";
+            String oldId = curr.song.getId() != null ? curr.song.getId().toLowerCase() : "";
+            if (!Objects.equals(newId, oldId)) {
                 curr.right = insertRec(curr.right, song);
             } else {
                 curr.song = song;
@@ -50,7 +53,7 @@ public class SongBST {
     }
 
     public Song searchByTitle(String title) {
-        if (title == null) {
+        if (title == null || title.trim().isEmpty()) {
             return null;
         }
         return searchRec(root, title.trim());
@@ -60,7 +63,7 @@ public class SongBST {
         if (curr == null) {
             return null;
         }
-        int cmp = title.compareToIgnoreCase(curr.song.getTitle());
+        int cmp = title.compareToIgnoreCase(curr.song.getTitle().trim());
         if (cmp == 0) {
             return curr.song;
         } else if (cmp < 0) {
@@ -86,6 +89,10 @@ public class SongBST {
         inOrderRec(curr.left);
         System.out.println("- " + curr.song);
         inOrderRec(curr.right);
+    }
+
+    public boolean isEmpty() {
+        return root == null;
     }
 
     public int size() {
