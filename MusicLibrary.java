@@ -194,4 +194,19 @@ public class MusicLibrary {
     public List<Song> getAllSongs() {
         return songs;
     }
+    public SongBST buildTitleBST() {
+        SongBST bst = new SongBST();
+        for (Song s : songs) {
+            bst.insert(s);
+        }
+        return bst;
+    }
+
+    public Song searchByTitleBST(String title) {
+        return buildTitleBST().searchByTitle(title);
+    }
+
+    public List<Song> getSortedSongsBST() {
+        return buildTitleBST().getSortedSongsInOrder();
+    }
 }
