@@ -5,7 +5,5 @@ public class BSTNode {
 
     public BSTNode(Song data) {
         this.data = data;
-        this.left = null;
-        this.right = null;
     }
 }
