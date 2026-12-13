@@ -1,8 +1,15 @@
 package datastructures;
 
 import model.Song;
+import java.util.ArrayList;
+import java.util.List;
+import model.Song;
 
-public class BSTNode {
+public class SongBST {
+    private BSTNode root;
+    private int count;
+
+    public class BSTNode {
     Song data;
     BSTNode left;
     BSTNode right;
@@ -13,16 +20,6 @@ public class BSTNode {
         this.right = null;
     }
 }
-
-package datastructures;
-
-import java.util.ArrayList;
-import java.util.List;
-import model.Song;
-
-public class SongBST {
-    private BSTNode root;
-    private int count;
 
     public SongBST() {
         this.root = null;
