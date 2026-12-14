@@ -141,10 +141,10 @@ public class Main extends JFrame {
     }
 
     private void seedInitialData() {
-        Song s1 = new Song("101", "Housewife", "Tate McRae", 210);
-        Song s2 = new Song("102", "Bihaber", "Vega", 260);
-        Song s3 = new Song("103", "Blinding Lights", "The Weeknd", 200);
-        Song s4 = new Song("104", "Hotel California", "Eagles", 390);
+        Song s1 = new Song("101", "A şarkısı", "A sanatçısı", 210);
+        Song s2 = new Song("102", "B şarkısı", "B sanatçısı", 260);
+        Song s3 = new Song("103", "C şarkısı", "C sanatçısı", 200);
+        Song s4 = new Song("104", "D şarkısı", "D sanatçısı", 390);
 
         for (Song s : new Song[]{s1, s2, s3, s4}) {
             archiveBST.insert(s);
